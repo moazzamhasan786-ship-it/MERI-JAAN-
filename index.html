@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayesha ❤️</title>
+<style>
+    body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+        color: white;
+        text-align: center;
+        background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    }
+
+    /* Heart rain */
+    .heart {
+        position: absolute;
+        font-size: 24px;
+        animation: fall 5s linear infinite;
+        pointer-events: none;
+    }
+    @keyframes fall {
+        0% { transform: translateY(-10px); opacity:1;}
+        100% { transform: translateY(100vh); opacity:0;}
+    }
+
+    /* Floating glowing name */
+    .floating-text {
+        position: absolute;
+        top: 20%;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 48px;
+        font-weight: bold;
+        color: #ff69b4;
+        text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff69b4;
+        animation: float 3s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+        0% { transform: translateX(-50%) translateY(0); }
+        100% { transform: translateX(-50%) translateY(-20px); }
+    }
+
+    /* Main content */
+    .content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 600px;
+        background: rgba(0,0,0,0.5);
+        padding: 20px;
+        border-radius: 20px;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    /* Button to go to gift */
+    .gift-button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #ff69b4;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        transition: transform 0.2s;
+    }
+    .gift-button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Gift page */
+    #giftPage {
+        display: none;
+        position: absolute;
+        top:0; left:0; width:100%; height:100%;
+        background: url('https://raw.githubusercontent.com/moazzamhasan786-ship-it/ayesha-love/refs/heads/main/Snapchat-2106415722.jpg') no-repeat center center/cover;
+        text-align: center;
+        color: white;
+    }
+
+    .gift-box {
+        width: 150px;
+        margin-top: 150px;
+        cursor: pointer;
+        transition: transform 0.3s;
+        animation: shake 2s infinite;
+    }
+    .gift-box:hover {
+        transform: scale(1.2);
+    }
+
+    @keyframes shake {
+        0% { transform: rotate(0deg); }
+        25% { transform: rotate(5deg); }
+        50% { transform: rotate(0deg); }
+        75% { transform: rotate(-5deg); }
+        100% { transform: rotate(0deg); }
+    }
+
+    .note {
+        display: none;
+        margin-top: 20px;
+        background: rgba(0,0,0,0.6);
+        padding: 20px;
+        border-radius: 20px;
+        font-size: 20px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+</style>
+</head>
+<body>
+
+<!-- Hearts container -->
+<div id="hearts"></div>
+
+<!-- Floating Name -->
+<div class="floating-text">AYESHA ❤️</div>
+
+<!-- Main content -->
+<div class="content">
+    <p>Ayesha ❤️, you are the most special person in my life 🌸. From the moment you came into my world, everything started to feel more meaningful ✨. Your smile 😊 brings peace to my heart, and your love 💕 gives me strength when I feel weak. Being with you makes me feel safe, calm, and truly happy 🤍. You understand me without words, and your presence alone is enough to make my bad days better 🌙. I don’t need a perfect life or big dreams, I just need you by my side 💫. No matter what happens or how difficult life becomes, my heart will always choose you 💖, today, tomorrow, and always ♾️.</p>
+    <button class="gift-button" onclick="openGift()">Open Your Gift 🎁</button>
+</div>
+
+<!-- Gift Page -->
+<div id="giftPage">
+    <img src="https://i.ibb.co/3S6bL1g/gift-box.png" class="gift-box" onclick="showNote()" alt="Gift Box">
+    <div class="note" id="note">
+        💌 You are my everything, and I love you endlessly! 💖
+    </div>
+</div>
+
+<!-- Audio -->
+<audio id="loveSong" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" autoplay loop></audio>
+
+<script>
+    const heartsContainer = document.getElementById('hearts');
+    const heartSymbols = ['❤️','💖','💘','💝','💗'];
+
+    // Create initial hearts
+    for(let i=0; i<30; i++){
+        let heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random()*100 + 'vw';
+        heart.style.top = Math.random()*100 + 'vh';
+        heart.style.fontSize = (10 + Math.random()*30) + 'px';
+        heart.innerText = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+        heartsContainer.appendChild(heart);
+    }
+
+    // Make hearts follow cursor
+    document.addEventListener('mousemove', e => {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = e.clientX + 'px';
+        heart.style.top = e.clientY + 'px';
+        heart.style.fontSize = (10 + Math.random()*20) + 'px';
+        heart.innerText = heartSymbols[Math.floor(Math.random()*heartSymbols.length)];
+        heartsContainer.appendChild(heart);
+        setTimeout(()=>heart.remove(), 2000);
+    });
+
+    // Open gift page
+    function openGift(){
+        document.querySelector('.content').style.display='none';
+        document.querySelector('.floating-text').style.display='none';
+        document.getElementById('giftPage').style.display='block';
+    }
+
+    // Show note
+    function showNote(){
+        document.getElementById('note').style.display='block';
+    }
+</script>
+
+</body>
+</html>
